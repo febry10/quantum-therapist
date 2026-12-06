@@ -68,6 +68,10 @@ def validate_line(line):
         raise ValueError("line must not be empty or whitespace-only")
     if "\n" in stripped or "\r" in stripped:
         raise ValueError("line must be a single line")
+    if "\t" in stripped:
+        raise ValueError("line must not contain a tab character")
+    if not any(ch.isalnum() for ch in stripped):
+        raise ValueError("line must contain at least one letter or digit")
     if len(stripped) > 280:
         raise ValueError(
             "line must be at most 280 characters (got %d)" % len(stripped)
